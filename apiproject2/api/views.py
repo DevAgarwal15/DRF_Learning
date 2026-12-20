@@ -19,13 +19,16 @@ def add_students(request):
         serializer.save()
         return Response(serializer.data,status=status.HTTP_201_CREATED)
     return Response(serializer.error,status=status.HTTP_400_BAD_REQUEST)
-@api_view(['PUT'])
+@api_view(['PUT','PATCH'])
 def update_students(request,pk):
     try:
         student = Student.objects.get(id=pk)
     except Student.DoesNotExist:
         return Response({'error':'Student Not Found!'},status=status.HTTP_404_NOT_FOUND)
-    serializer = StudentSerializer(student,request.data)
+    if request.method == 'PATCH':
+        serializer = StudentSerializer(student, request.data, partial=True)
+    else:
+        serializer = StudentSerializer(student,request.data)
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data,status=status.HTTP_202_ACCEPTED)
