@@ -1,4 +1,4 @@
-from django.urls import path
+# from django.urls import path
 # from .views import StudentAPI
 
 # urlpatterns = [
@@ -6,10 +6,20 @@ from django.urls import path
 #     path('students/<int:pk>/',StudentAPI.as_view()) #for get(pk),put and delete
 # ]
 
-from .views import StudentListCreateAPI,StudentRetriveUpdateDelete
+# from .views import StudentListCreateAPI,StudentRetriveUpdateDelete
+
+# urlpatterns=[
+#     path('student/',StudentListCreateAPI.as_view()),#for get and post request
+#     path('student/<int:pk>/',StudentRetriveUpdateDelete.as_view())#for retrivel of single data,put and delete
+
+# ]
+from django.urls import path , include
+from rest_framework.routers import DefaultRouter
+from .views import StudentViewSet
+
+router = DefaultRouter()
+router.register('students',StudentViewSet,basename='student')
 
 urlpatterns=[
-    path('student/',StudentListCreateAPI.as_view()),#for get and post request
-    path('student/<int:pk>/',StudentRetriveUpdateDelete.as_view())#for retrivel of single data,put and delete
-    
+    path('',include(router.urls)),
 ]
